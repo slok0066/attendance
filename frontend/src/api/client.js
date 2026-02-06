@@ -26,7 +26,9 @@ async function apiFetch(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  // Remove trailing slash from base URL if present to avoid double slashes
+  const baseUrl = API_BASE_URL.replace(/\/$/, "");
+  const response = await fetch(`${baseUrl}${path}`, {
     ...options,
     headers
   });
