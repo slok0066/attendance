@@ -40,13 +40,6 @@ async function apiFetch(path, options = {}) {
   return data;
 }
 
-async function register(payload) {
-  return apiFetch("/auth/register", {
-    method: "POST",
-    body: JSON.stringify(payload)
-  });
-}
-
 async function login(payload) {
   const data = await apiFetch("/auth/login", {
     method: "POST",
@@ -131,7 +124,6 @@ async function submitManualAttendance(payload) {
 export {
   API_BASE_URL,
   getToken,
-  register,
   login,
   getClasses,
   createClass,

@@ -11,30 +11,6 @@ if (!jwtSecret) {
   throw new Error("JWT_SECRET is not set");
 }
 
-router.post("/register", async (req, res) => {
-  const { name, email, password } = req.body || {};
-
-  if (!name || !email || !password) {
-    return res.status(400).json({ error: "missing_fields" });
-  }
-
-  try {
-    const passwordHash = await bcrypt.hash(password, 10);
-    const result = await query(
-      "INSERT INTO users (name, email, password_hash) VALUES ($1, $2, $3) RETURNING id, name, email",
-      [name, email, passwordHash]
-    );
-
-    return res.status(201).json({ user: result.rows[0] });
-  } catch (error) {
-    if (error.code === "23505") {
-      return res.status(409).json({ error: "email_exists" });
-    }
-
-    return res.status(500).json({ error: "server_error" });
-  }
-});
-
 router.post("/login", async (req, res) => {
   const { email, password } = req.body || {};
 
